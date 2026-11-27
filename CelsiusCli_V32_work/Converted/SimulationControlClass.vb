@@ -71,10 +71,11 @@ Public Class SimulationControlClass
         Call dataFertiOrg.LisFertiOrgD(DataBase_Cnn, SimUnit, GestionTechnique)
         If dataFertiOrg.sTypeMorga <> "indetermine" Then
           ApportOrga = New ApportsOrgaClass
-          Call ApportOrga.LisApportsOrga(dataFertiOrg.sTypeMorga)
+          Call ApportOrga.LisApportsOrga(DataBase_Cnn, dataFertiOrg.sTypeMorga)
         End If
     End If
     Call dataclim.update_DAP(SimUnit.nStartDay, GestionTechnique.niplt(1))
+
 
 
     If OptionsModel.bCorAlti Then Call dataclim.CorrigTAlt(GestionTechnique.nAltiCult, SimUnit.nNbJourSimul)

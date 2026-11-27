@@ -2,7 +2,6 @@ Option Strict Off
 Option Explicit Off
 Imports System
 Public Class ApportsOrgaClass
-    Dim DataBase_Cnn As ADODB.Connection
     'classe décrivanht les apports Organiques (résidus, fumiers)
     'VX: variable explicative, VE: variable d 'état, VS: variable simulée,PX: paramètre
     Dim Trouve As Boolean
@@ -18,7 +17,7 @@ Public Class ApportsOrgaClass
     Dim Fbio As Double 'facteur de correction du C/N de la biomasse microbienne quand le N est limitant. Fixé à 1 pour l'instant
     Dim rstResidus As ADODB.Recordset
     ' prévu pour bilans nutriments journaliers, pas opérationnel
-    Public Sub LisApportsOrga(TypeMorga As String)
+    Public Sub LisApportsOrga(DataBase_Cnn As ADODB.Connection, TypeMorga As String)
 
     rstResidus = New ADODB.Recordset
 
@@ -27,7 +26,7 @@ Public Class ApportsOrgaClass
     Trouve = False
 
     While Not rstResidus.EOF And Not Trouve
-        If rstResidus("TypeMorga") = TypeMorga Then
+        If rstResidus("CodeRes") = TypeMorga Then
              Trouve = True
              Akres = rstResidus("Akres")
              Bkres = rstResidus("Bkres")

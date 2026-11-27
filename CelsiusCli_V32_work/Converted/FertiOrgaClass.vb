@@ -106,7 +106,7 @@ Public Class FertiOrgaClass
     Public Function dQorga(J As Integer) As Double
     Return Qorga(J)
     End Function
-    Public Function sTypeMorga() As Double
+    Public Function sTypeMorga() As String
     Return TypeMorga
     End Function
     Public Function dCsurNRes() As Double
